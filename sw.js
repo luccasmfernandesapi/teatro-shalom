@@ -1,6 +1,6 @@
 // Service worker: guarda o site e as cifras no aparelho para funcionar sem internet.
 // Estratégia: responde do cache na hora e atualiza em segundo plano (stale-while-revalidate).
-const CACHE = 'cifras-natal-v1';
+const CACHE = 'cifras-natal-v2';
 const ARQUIVOS = [
   './', 'index.html', 'cifra.js', 'logo-branco.png', 'manifest.webmanifest', 'icone-192.png',
   'cifras/musicas.json', 'cifras/roteiro.txt',
