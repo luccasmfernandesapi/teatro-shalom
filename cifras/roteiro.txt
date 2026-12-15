@@ -1,0 +1,554 @@
+// ROTEIRO DA PEÇA — como editar este arquivo
+// Linhas que começam com // não aparecem no site.
+// # Título          -> começa uma cena
+// > texto           -> resumo da cena
+// - texto           -> marcação (o que acontece; aparece no modo Resumo)
+// ! texto           -> deixa da próxima música (aparece nos dois modos, destacada)
+// NOME: fala        -> fala de personagem (aparece no modo Falas completas)
+// (texto)           -> direção de cena (modo Falas completas)
+// [musica: id]      -> insere a cifra da música (id igual ao de musicas.json)
+// | texto           -> logo abaixo de [musica], quem canta cada parte (modo Falas completas)
+// Modo Resumo: resumo, marcações (-), deixas (!) e músicas. Modo Falas completas: resumo, falas, direções, deixas e músicas.
+
+
+# Cena 1 — Abertura
+> Com a cortina fechada, o narrador lembra o nascimento de Jesus em Belém e mostra que, no Egito, ninguém sabia dele.
+- Narrador fala na frente da cortina fechada.
+- (Cortina abre. Coreografia no palco.)
+NARRADOR: (à frente da cortina) SABEMOS QUE JESUS NASCEU LÁ EM BELÉM. FOI VISITADO PELOS SÁBIOS DO ORIENTE TAMBÉM. OS PASTORES NO CAMPO FORAM OS PRIMEIROS A VÊ-LO. QUANDO O SENHOR NASCEU NA TERRA SANTA, NO EGITO, NINGUÉM SABIA DE NADA. FARAÓ ERA O REI, NINGUÉM SABIA, O QUE ERA MESSIAS, NINGUÉM AS MARGENS DO RIO NILO
+(Abrir as cortinas, coreografia já no palco para a música)
+! A música começa assim que a cortina abre.
+[musica: natal-no-egito]
+| Natal no Egito é muito diferente
+| Natal no Egito é triste sem Jesus
+| O Egito é a terra onde há muitos deuses pra se ver
+| E até adoram animais
+| Natal no Egito é muito diferente
+| Natal no Egito é triste sem Jesus
+| Não é um bom lugar pra se falar no nome de Jesus
+| Nada que nos lembra o Natal
+| No céu não há luz a brilhar
+| Nem anjos mil a cantar
+| Os magos reis, onde estarão?
+| O que será que aconteceu?
+| Aqui não tem qualquer sinal
+| De que Jesus já nasceu
+| Não há sequer o Deus bebê pra se adorar
+| Não vejo a manjedoura nem qualquer dos animais aqui
+| Natal no Egito não dá não (3x)
+- (Cortina fecha. Maria e José entram pela porta lateral da igreja, com Jesus.)
+(fechar as cortinas para liberar o palco)
+(MARIA E JOSÉ ENTRAM PELA LATERAL DA IGREJA COM JESUS NO COLO).
+
+# Cena 2 — A família no Egito e o poço
+> O narrador explica que o Egito foi o refúgio da família contra Herodes. Jesus faz o primeiro aniversário lá. No poço, as "belas" zombam de Maria e decidem espioná-la.
+- Narrador: o Egito como refúgio até a morte de Herodes; o primeiro aniversário de Jesus.
+- (Cortina abre.)
+- José pergunta a Jesus se ele sabe que é seu aniversário.
+NARRADOR: O EGITO ERA A TERRA PARA ONDE JOSÈ FUGIU COM MARIA, PARA PROTEGER O BEBEZINHO JESUS DO TERRÍVEL REI HERODES. POR QUANTO TEMPO FICARAM LÁ? A BÍBLIA DIZ QUE ELES FICARAM LÁ ATÉ A MORTE DE HERODES. JESUS COMEMOROU LÁ PELO MENOS O SEU PRIMEIRO ANIVERSÁRIO. JÁ PENSARAM QUE NATAL LINDO E ESPECIAL FOI AQUELE? (ABRIR AS CORTINAS)
+JOSÉ: (para Jesus) Você sabe que dia é hoje? É dia do Seu aniversário!
+(Música começa)
+MARIA: Feliz Aniversário! Você é meu Presente de Deus!
+(Maria e José Sobem para o Palco)
+! Maria saúda o filho chamando-o de presente de Deus, e a música entra.
+[musica: foi-deus]
+| Foi Deus quem nos mandou um bebezinho
+| Sim, foi Deus bem no Natal
+| Eu sei que foi Deus quem nos mandou um bebezinho
+| Seu filho mandou pra nos salvar
+| Deus tanto o mundo amou e seu próprio filho deu
+| Nossos pecados viu e mandou Jesus nos salvar
+| Deus quer te ajudar, pois sabe do teu penar
+| Quando mandou Jesus, demonstrou o seu grande amor
+| Foi Deus quem nos mandou um bebezinho
+| Sim, foi Deus bem no Natal
+| Eu sei que foi Deus quem nos mandou um bebezinho
+| Seu filho mandou pra nos salvar
+| Seu Filho Deus mandou a nós
+- Maria comenta como Jesus cresceu; José lembra de Belém. Maria quer buscar água no poço para a festa.
+- (José sai pela direita para terminar os presentes. Maria vai para o poço, à esquerda, onde estão Sabá, Delta e Cleópatra.)
+- As três zombam das roupas de Maria. Maria cumprimenta; Delta diz que o tempo bom é obra do Faraó; Sabá chama Jesus de cordeirinho.
+MARIA: José, quase não acredito: olha só como Jesus está crescidinho?
+JOSÉ: É parece que foi ontem que estávamos em Belém, antes de Jesus nascer...
+MARIA: Bem, acho que Jesus está com sede. È melhor irmos ao poço apanhar um pouco d’água. Temos de preparar a fes-ti-nha.
+JOSÉ: (sorrindo) Boa idéia. Vou terminar de preparar os pre-sen-tes.
+MARIA: Até já!
+(JOSÉ SAI PELO LADO DIREITO. MARIA SAI COM JESUS UM POUCO ACANHADA PARA SE APROXIMAR DO POÇO, DO LADO ESQUERDO DO PALCO, ONDE AS BELAS ESTÃO CONVERSANDO E COCHICHANDO ZOMBETEIRAMENTE)
+SABÁ: Bem Delta, ela tem uma aparência horrível. Parece que ela está amarrada nesses panos velhos da cabeça aos pés.
+DELTA: Eu conheço bem essa roupa, Sabá! É mais antiga do que as pirâmides... coisa de gente velha...
+CLEÓPATRA: Puxa, que vergonha, a mãe dela era tão bonitinha!
+SABÁ: Tem razão, Cleópatra. Infelizmente não podemos dizer tal mãe, tal filha.
+DELTA: Não Sabá! Com esse vestido ela está mais para tal filha, tal múmia!
+SABÁ: (rindo) Oh, Delta, você é tão fofoqueira...
+CLEÓPATRA: (zombando) É verdade Delta, acho que Sabá tem toda razão...
+(MARIA SUSSURRA UMA CANÇÃO ENQUANTO VAI SE APROXIMANDO DO POÇO ONDE AS BELAS ESTÃO CONVERSANDO).
+DELTA: (com um pigarro) Falando de beleza, aqui está uma jovem muito bonita...
+SABÁ: Acho que o nome dela é MARIA.
+CLEÓPATRA: É sim. Ela está com um lindo bebezinho no colo. (Acenando para Jesus, imitando voz de bebe) Que coisinha lindinha!!!
+SABÁ: (censurando) Cleópatra, você ‘às vezes parece até uma criança boba!
+MARIA: Olá, o Senhor nos deu um lindo dia hoje, não?
+DELTA: Bem, o dia realmente está lindo, mas se você não se aborrecer, não é graças ao Senhor, mas sim a Faraó!
+MARIA: Sim, eu compreendo. (Apanha com um balde um pouco de água no poço) Jesus, a mamãe já vai; estou apanhando um pouco de água.
+SABÁ: (sem zombaria) Oh, Ele se parece mesmo com um cordeirinho...
+CLEÓPATRA: Ele é um amor não acham?
+MARIA: Obrigada, Jesus é amor.
+CLEÓPATRA: Você não é daqui, querida, acertei?
+MARIA: Não... estamos visitando a cidade. Somos de Israel.
+SABÁ: Eu sabia disso...
+DELTA: Claro, Sabá! Nem precisava perguntar.
+(Música Você não é daqui: só cantam Maria, Delta, Sabá e Cleópatra)
+! Cleópatra pergunta de onde Maria é; ela responde Israel, e as mulheres dizem que já sabiam.
+[musica: voce-nao-e-daqui]
+| TODOS: Já sabemos, basta só olhar pra dizer - você não é daqui!
+| DELTA: De que terra você chegou?
+| SABÁ: Conte agora para nós também?
+| MARIA: Nazaré, de onde vim.
+| CRIANÇAS: É terra humilde, cidade de Davi.
+| MARIA: O próprio Deus a escolheu.
+| CRIANÇAS: Para ser o lar do Grande Salvador!
+| AS BELAS: Aaaah!
+| TODOS: Já sabemos, basta só olhar pra dizer - você não é daqui!
+| DELTA: De que parte vem você?
+| SABÁ: Diga-nos o nome do bebê?
+| MARIA: O seu nome é Jesus!
+| CRIANÇAS: ”YESHUA A HAMA SHE-A”, na língua dos hebreus.
+| MARIA: O anjo veio anunciar.
+| TODOS: Que se chamará JESUS, o salvador.
+| AS BELAS: Aaaah!
+| TODOS: Já sabemos, basta só olhar pra dizer - você não é daqui!
+| AS BELAS: Gostaríamos de saber o lugar onde nasceu?
+| MARIA: Em Belém, ELE nasceu.
+| CRIANÇAS: Efrata, bem perto de Jerusalém.
+| MARIA: Há muito se profetizou
+| CRIANÇAS: Que haveria de nascer ali um Rei!
+| AS BELAS: Aaaah!
+| TODOS: Já sabemos, basta só olhar pra dizer: você não é daqui!
+| DELTA: De que terra você chegou?
+| SABÁ: De que parte vem você?
+| CLEÓPATRA: Precisamos de saber?
+| MARIA: Bye, bye.
+| TODOS: Melhor pra nós é vigiar você.
+- Cleópatra pergunta o que significam "Rei" e "Salvador". Sabá e Delta decidem seguir Maria.
+- (Sabá e Delta saem pela direita. Cleópatra fica.)
+CLEÓPATRA: O que será que ela quer dizer com “ Jesus é um Rei”?
+SABÁ: E... Salvador? O que significa isso?
+DELTA: Não estou entendendo nada. Acho que se nós seguirmos Maria vamos descobrir tudo.
+CLEÓPATRA: Quer dizer que seremos como espiãs?
+SABÁ: Puxa, espionar Maria?
+DELTA: Claro meninas, vamos lá!
+(AS BELAS VÃO PARA O CENTRO DO PALCO COCHICHAM UM POUCO E FICAM NO LADO DIREITO IGNORANDO MARIA, E A OBSERVANDO)
+NARRADOR: DEVE TER SIDO DIFÍCIL PRA MARIA TÃO LONGE DE CASA E TÃO PERTO DE DEBOCHES, DESCASOS E INCOMPREENSÃO POR PARTE DAQUELES QUE ESTAVAM AO SEU REDOR. MARIA, NO ENTANTO, NUNCA SE SENTIU SOZINHA. EXATAMENTE COMO NÓS, ELA SABIA QUE DEUS ESTAVA SEMPRE COM ELA.
+! Narrador: Maria foi zombada, mas nunca esteve só, porque Deus estava com ela.
+[musica: principe-da-paz]
+| MARIA: (FALA) Ó Jesus, meu Doce Jesus, o que eu faria sem você?
+| És o Rei do meu viver, és meu Amigo Fiel, és a Paz, o Príncipe,
+| Sempre Jesus te amarei.
+| De manhã cedinho irei te buscar.
+| E ao meio-dia, quero te abraçar.
+| E quando a noite vem, o teu nome vou louvar.
+| CRIANÇAS
+| És o rei do meu viver, és meu amigo fiel.
+| És a Paz, o Príncipe, sempre Jesus te amarei.
+| MARIA: (FALA) Você é e será sempre meu Príncipe da Paz
+| Maravilhoso, Conselheiro, Deus Forte, Pai da Eternidade.
+| CRIANÇAS
+| És o Rei do meu viver, és meu amigo fiel.
+| És a Paz, o Príncipe, sempre Jesus te amarei.
+| Eu te amarei pra sempre, sempre, sim!
+- Cleópatra se comove e quer amar mais as crianças. Delta lembra que devem servir ao Faraó e denunciar Jesus; Sabá fala da recompensa.
+- (Delta e Sabá saem pela direita. Cleópatra fica vigiando Maria. Cortina fecha.)
+SABÁ: Ouviram o que ela disse?
+CLEÓPATRA: (emocionada) Sim, isso me dá vontade de pedir desculpas a ela e amar mais ainda as crianças...
+DELTA: Oh, que é isso Cleópatra! Você já se esqueceu? Nós temos de adorar a Faraó.
+CLEÓPATRA: Eu sei Delta, mas Faraó é tão... mau tão cheio de ódio e Esse Menino Jesus me parece ser só amor.
+DELTA: Bem, pode até ser. Mas eu acho que é nosso dever contar a Faraó sobre Esse Rei.
+SABÁ: Você está certa Delta; Além disso, poderemos receber uma recompensa de Faraó pela informação! (animadamente) Jóias, ouro, perfumes...
+(Delta reage animadamente)
+DELTA: Então por que perdemos tempo? Vamos lá!
+CLEÓPATRA: (hesitante) Não. Eu vou ficar aqui.
+DELTA: (irritada) Ora Cleópatra, vamos logo!
+SABÁ: Esperem um minuto. Acho que vai ser melhor assim. (com autoridade) Cleópatra, você fica aqui e procure descobrir mais alguma coisa e vá se encontrar conosco, entendeu bem?
+CLEÓPATRA: Sim, meninas.
+DELTA: Será que haverá mesmo uma recompensa?
+SABÁ: Vamos lá!
+(Elas saem pelo lado direito, rindo e conversando. Cleópatra permanece no meio do palco, vigiando Maria e Jesus)
+(Fechar as Cortinas)
+
+# Cena 3 — O aniversário de Jesus
+> As crianças chegam para a festa, Cleópatra é acolhida por Maria e José conta a história do Natal. Cleópatra entende quem é Jesus e sai preocupada.
+- Narrador: as mulheres são imaginárias, mas representam quem quer tirar proveito de Jesus.
+- (Cortina abre. José entra pela esquerda com as crianças e uma sacolinha.)
+- Cleópatra pergunta a José sobre a mulher e o menino; ele se apresenta e a convida para entrar. Ele chama Maria; as crianças entram e Cleópatra vem por último.
+NARRADOR: EMBORA ESSAS MOÇAS EGOÍSTAS SEJAM IMAGINÁRIAS, SÓ EXISTEM EM NOSSA HISTÓRIA, HÁ MUITA GENTE QUE AO CONHECER JESUS TENTAM TIRAR ALGUM LUCRO DISSO. FELIZMENTE HÁ MUITOS OUTROS QUE BUSCAM CONHECER A DEUS. (Abrir as cortinas)
+(José chega vindo do lado esquerdo do palco, acompanhado de crianças trazendo uma pequena sacola. Não chega a entrar. )
+JOSÉ: Vamos lá, criançada! Vamos fazer uma bonita festa hoje!
+CLEÓPATRA: Perdão rapaz. Você sabe alguma coisa sobre a mulher e a criança que moram aqui?
+JOSÉ: (ainda chegando no palco, sem entrar) Por quê? Sim, eu sei. Sou José, o marido de Maria. Você é...
+CLEÓPATRA: Sou Cleópatra.
+JOSÉ: (simpaticamente) Bem, senhorita Cleópatra, não gostaria de entrar? Vamos ter uma pequena celebração aqui.
+CLEÓPATRA: Oh, sim, José. Pode deixar que vou me misturar no meio das crianças.
+JOSÉ: Tudo bem. (Para as crianças) Atenção: todo mundo quietinho... Silêncio por favor...
+(José entra Maria está sentada ou brincando no chão com Jesus)
+JOSÉ: Psst! Maria? Estou com as cri-an-ças!
+(As crianças entram. Cleópatra chega por último e fica um pouco ao lado, procurando não ser vista).
+CRIANÇA 1: Feliz Aniversário!
+CRIANÇA 2: A festa é Sua Jesus!
+CRIANÇA 3: Estamos aqui para comemorar!
+! Três crianças desejam feliz aniversário a Jesus e dizem que vieram comemorar.
+[musica: cancao-de-aniversario]
+| Vamos, todos juntos comemorar o aniversário de Jesus o Rei!
+| Turma, vamos, todos juntos cantar a mais feliz canção de louvor!
+| É tempo de parar um pouco pra brincar;
+| Unindo as vozes para celebrar;
+| Famílias a cantar, canções de amor no ar;
+| E no aniversário de Jesus, louvor cantar!
+| CORO
+| Presentes vamos dar e a casa iluminar.
+| Por toda noite sinos vão soar.
+| Amigos vou chamar, a ceia pronta está.
+| Bombons e chocolates vamos nós saborear.
+| CORO
+| Vamos todos juntos (3 vezes)
+- (As crianças sentam em volta de José. Cleópatra vai até Maria, que a reconhece e a convida para sentar perto.)
+- Cleópatra cumprimenta Jesus com voz de bebê. As crianças pedem uma história verdadeira.
+(As crianças se sentam em banquinhos ou no chão de preferência ao redor de José. Cleópatra vai em direção a Maria)
+CLEÓPATRA: Alô Maria?
+MARIA: Você é uma daquelas moças que encontrei lá poço, não é?
+CLEÓPATRA: Sim! Receio estar “invadindo sua festa”
+JOSÉ: (bem alegre e simpático) Fique à vontade, você foi convidada!
+MARIA: É claro, senta aqui pertinho de nós.
+(Cleópatra se senta à esquerda de Maria e Jesus)
+CLEÓPATRA: (imitando voz de bebê, fala para Jesus) Parabéns pra você!
+CRIANÇA 1: José, conta uma de suas histórias pra nós!
+CRIANÇA 2: Por favor José, conta uma história verdadeira.
+TODAS AS CRIANÇAS: Sim, conta, conta, conta... Sim!
+JOSÉ: Oh, eu gosto muito da palavra “ SIM” Tudo bem deixem-me pensar...
+MARIA: (para Cleópatra) As crianças amam brincar na carpintaria com José!
+CLEÓPATRA: Oh, verdade?
+MARIA: Não sei como se sentem as crianças quando andam por aí, mas sinto que aqui elas se divertem!
+CLEÓPATRA: É bom, porque ele já vai treinando para ser um bom papai (Maria sorri levemente concordando)
+JOSÉ: Muito bem. Vou contar a melhor história que vocês vão ouvir.
+CRIANÇA 1: Melhor do que a Abraão?
+CRIANÇA 2: Melhor do que a de Elias?
+CRIANÇA 3: Melhor do que a de ... José?
+JOSÉ: Sim! Muitas histórias ficam bem guardadas na memória. Mas esta história vocês devem guardá-la no coração.
+CRIANÇA 2: Sim José, vamos guardá-la no coração, porque nós cremos.
+CRIANÇA 1: Qual é a história?
+JOSÉ: É a história do nascimento de Jesus.
+TODAS AS CRIANÇAS: SIM!!!
+! José promete a melhor história que já ouviram: a do nascimento de Jesus.
+[musica: historia-do-natal]
+| JOSÉ: Uma noite, um anjo trouxe a notícia de que Maria seria mãe de um Bebê que vinha de Deus... e seria o Messias Prometido. Mas antes de Jesus nascer, todos em Israel deveriam pagar impostos nas cidades em que nasceram. Maria estava grávida, mesmo assim em um jumentinho fizemos uma longa viagem .
+| (entra o jumentinho Maria Grávida, e José) crianças)
+| Vem, ó esperado Cristo que nasceu pra nos salvar!
+| Dos temores e pecados em Ti vamos descansar.
+| És consolo, esperança para todo Israel!
+| Das nações é o desejado, que alegra os corações;
+| JOSÉ: Após alguns dias pudemos ver ao longe, o piscar das luzes de nossa terra natal. Era bem pequena, mas era a cidade de Davi em Belém!
+| (casinha estará montada no palco com muito pisca)
+| Pequena vila de Belém tranqüila a repousar,
+| Enquanto dormes calma assim que bênção Deus te dá!
+| A LUZ eterna brilha, desfaz a escuridão,
+| A LUZ do mundo enfim chegou trazendo redenção!
+| JOSÉ: Quando chegamos em Belém, descobrimos que só havia lugar numa estrebaria. Ali nasceu o Rei Jesus.
+| Eis na manjedoura dormindo Ele está,
+| Não teve um bercinho sequer pra deitar;
+| Estrelas no céu estão a guardar,
+| O Deus pequenino em Seu repousar!
+| JOSÉ: Nenhum pai gosta de esperar muito tempo para falar do nascimento do filho... sabe como Deus contou o nascimento de Jesus? Mandou centenas de anjos par contar as Boas Novas!
+| (crianças vestidas de anjos entram correndo pelas laterais e fundo da igreja até a manjedoura e lá ficam)
+| Ouçam a história que os anjos contam que nasceu o Cristo
+| Foi numa manjedoura o Bebezinho humilde e santo
+| Cantem ó anjos cantem, pastores ao Bebezinho na manjedoura
+| Um suave hosana, hosana! Um suave hosana, hosana!
+| Jesus Cristo já nasceu!
+| (entram crianças vestidas de os pastores e magos e vão até a manjedoura)
+| Pastores lá no campo também ouviram a história
+| e se maravilharam ao contemplar a grande glória
+| Cantem ó anjos cantem, pastores ao Bebezinho na manjedoura
+| Um suave hosana, hosana! Um suave hosana, hosana!
+| Jesus Cristo já nasceu!
+| (entram povos, crianças vestidos de roupas típicas como a visitar Jesus)
+| Todos os povos, vinde adorai ao Deus na manjedoura,
+| Aos anjos e pastores juntemos nossa voz em coro!
+| Cantem, ó anjos cantem, pastores ao Bebezinho na manjedoura
+| Um suave hosana, hosana! Um suave hosana, hosana!
+| Jesus Cristo já nasceu! (2x)
+| Povos cantai, nasceu Jesus,
+| Saudai o Grande Rei!
+| Que cada ser lhe dê louvor, ó terra e céus cantai,
+| Ó terra e céus cantai
+| Ó terra e céu ao Rei cantai
+| Um suave hosana, hosana! Um suave hosana, hosana!
+| Jesus Cristo já nasceu!
+| Jesus Cristo já nasceu!
+- (Durante a música: José narra entre as partes. Entram jumentinho com Maria, anjos pelos lados e pelo fundo, pastores e magos, e povos com trajes típicos.)
+- (Cortina fecha e reabre no cenário inicial.)
+- As crianças se admiram de haver um rei entre elas; José distribui brinquedos de madeira e cartões.
+- Cleópatra pergunta por que a família está no Egito; Maria fala do sonho de José e da fé sem ter todas as respostas.
+(fechar as cortinas liberar o palco)
+(abrir as cortinas com o mesmo cenário do inicio da história)
+CRIANÇA 1: Uau! Eu não sabia que temos um Rei aqui conosco!
+CRIANÇA 2: Feliz Aniversário, Vossa Alteza!
+JOSÉ: (procura em sua bolsa) Aqui meninos e meninas, tenho presentes pra vocês.
+CRIANÇA 3: Presentes... pra nós?
+TODAS AS CRIANÇAS: Legal! Vamos ver....
+(José abre sua bolsa, tira presentes e sai caminhando de um lado para o outro distribuindo-os. Os presentes podem ser pequenos, de madeira, quadrinhos, etc )
+CLEÓPATRA: Mas... Maria estou confusa. Se Jesus é o Messias Prometido de Israel, por que sua família está no Egito?
+MARIA: Porque um anjo apareceu a José em sonho dizendo para virmos pra cá.
+CLEÓPATRA: E José? Ele fez isso?
+MARIA: Fez exatamente isso.
+CLEÓPATRA: Mas, José não perguntou por que... ou onde e por quanto tempo vocês devem permanecer aqui?
+MARIA: Sim, nós tínhamos muitas perguntas. Mas fé é crer em Deus mesmo quando você não tem respostas para suas perguntas.
+JOSÉ: Estão todos felizes?
+CRIANÇAS: Sim!!!
+JOSÉ: (sorrindo) Essa é aquela palavrinha que eu gosto!
+! Maria termina falando em confiar em Deus, e José puxa o "sim".
+[musica: sim]
+| Sim! Que palavra, “SIM”!
+| Que nos alegra, “SIM”!
+| Se Cristo o Mestre me der a ordem, vou dizer “SIM”!
+| Que palavra, “SIM”!
+| Que nos alegra “SIM”!
+| Pra meu Senhor eu direi sem medo: “SIM”!
+| Digo “SIM”!
+| Há muita gente que só diz o “NÃO”!
+| São infelizes nas horas de aflição.
+| Mas os que querem de Deus depender
+| Estão sempre prontos pra logo sim dizer!
+| CORO
+| Muitos desistem e não sabem crer;
+| Só acreditam no que se pode ver.
+| Se pelos olhos da fé eu viver;
+| Deus vai mandar e eu logo irei dizer: ”SIM”!
+| CORO
+| Digo, “SIM”!
+| Digo, “SIM”!
+| Digo, “SIM!”
+- Uma criança agradece a José pelo "sim". José conta que Herodes queria matar Jesus; Maria diz que uns vêm adorar e outros querem destruir.
+- (Cleópatra, preocupada, se despede, toca a cabeça de Jesus e sai pela direita.)
+- Jesus dorme; as crianças se despedem baixinho e saem pela esquerda.
+- (José deita no banco e dorme. Maria arruma a casa cantarolando. Cortina fecha; montam o palácio.)
+CRIANÇA 1: Estou feliz porque você disse “SIM”! José. Caso contrário jamais teríamos visto Jesus.
+CRIANÇA 2: É verdade!
+CLEÓPATRA: (gentilmente, entregando Jesus a Maria) Foi por isso que Deus mandou vocês para o Egito?
+JOSÉ: Acho que sim. Mas quando Herodes soube que o Messias Prometido tinha finalmente nascido, seu desejo foi matar Jesus.
+MARIA: (olhando bem no rosto de Jesus) Crianças, nunca esqueçam; alguns procuram Jesus para O adorar. Mas outros querem destruí-lo. Você entende agora porque estamos celebrando o nascimento de Jesus aqui no Egito, Cleópatra?
+CLEÓPATRA: (preocupada de repente) Sim... tudo bem. Maria, preciso ir. Muito obrigada, muito mais do que você possa imaginar. (Tocando levemente a cabeça de Jesus) Adeus, doce Jesus. (Saindo pelo lado direito) Até logo crianças!
+CRIANÇAS: Até logo!
+JOSÉ: Ela saiu rapidamente.
+MARIA: Não sei onde ela precisa ir assim tão depressa.
+CRIANÇA 3: Olha Maria, Jesus está dormindo.
+(Maria ainda segurando Jesus e olhando Seu rostinho)
+MARIA: Durma tranqüilo, meu lindo Bebê!
+JOSÉ: Foi um dia muito bom. Acho que todos nós precisamos descansar um pouco
+CRIANÇA 4: Maria, obrigado por nos receber aqui!
+MARIA: De nada, foi um prazer!
+CRIANÇA 1: (sussurrando pra Jesus) Feliz Aniversário, Jesus!
+CRIANÇA 3: (também sussurrando) Feliz Aniversário, Jesus!
+(As crianças saem, sem barulho, pelo lado esquerdo)
+MARIA: José, vá descansar enquanto eu arrumo um pouco a casa.
+JOSÉ: Acho que vou sim (sonolento)
+(José se deita no banco enquanto Maria, sussurrando uma canção, arruma a casa)
+(fechar as cortinas)
+(organizar cenário de Faraó)
+
+# Cena 4 — O palácio do Faraó
+> O Faraó, vaidoso, descobre pelas mulheres que há um rei hebreu no Egito e jura matar o menino. Cleópatra tenta impedir.
+- Narrador: as crianças reconhecem o que é santo; o Faraó veria Jesus como ameaça.
+- (Cortina abre. Gongo à direita: o arauto anuncia o Faraó e foge com medo.)
+- O Faraó pergunta ao arauto quem é o mais belo. Sabá e Delta contam do rei hebreu, Salvador e Messias. O arauto agora diz que Jesus é mais belo; o Faraó jura matá-lo.
+- (Cleópatra entra correndo pela direita e implora pelo menino.)
+NARRADOR: VOCES JÄ PERCEBERAM COMO AS CRIANÇAS RECONHECEM FACILMENTE O QUE É PURO E SANTO? BASTA FICARMOS UM POUCO MAIS VELHOS E NOSSAS CABEÇAS SE ENCHEM DE DÚVIDAS E SUPOSIÇÕES. EIS PORQUE AS PESSOAS MAIS PERSEGUIRAM JESUS FORAM PESSOAS ADULTAS. PELA HISTÓRIA, DEDUZIMOS QUE A PRESENÇA DE JESUS NÃO FOI NOTADA PELO FARAÓ EGÍPCIO. SE FOSSE, O FARAÓ CERTAMENTE VERIA JESUS COMO QUALQUER OUTRO REI... COMO UMA AMEAÇA!
+(abrir as cortinas)
+( O arauto, majestosamente ao som do gongo, anuncia a entrada de Faraó pelo lado direito. O som do gongo poderá se feito pelos pratos da banda)
+ARAUTO: Anunciamos a entrada do Faraó do Egito!
+(O arauto corre para fora do palco, em direção ao auditório, como se estivesse com medo do Faraó)
+FARAÓ: Arauto, arauto do palácio (o arauto volta imediatamente para seu lugar) Quem é o mais belo dos Faraós?
+ARAUTO: Eu, o arauto o digo: tu és o mais belo de todos. (Para o auditório) Se eu disser o contrário ele corta a minha cabeça!
+FARAÓ: (sorrindo aplaudindo) Boa resposta! Boa resposta!
+(O arauto faz soar o gongo)
+ARAUTO: Apresentando agora as belas do Rio Nilo... a nunca tímida Sabá, e a sempre fofoqueira Delta!
+(O arauto corre para fora do palco enquanto Sabá e Delta entram pelo lado direito)
+SABÁ: (charmosamente) Meus cumprimentos, ó grande Faraó!
+DELTA: Como está o seu dia hoje?
+FARAÓ: Deixem-me verificar outra vez. Arauto, arauto do palácio! (O arauto volta correndo para o seu lugar) Quem é o mais bonito Faraó de todos?
+ARAUTO: Eu, o arauto o digo, tu é o mais bonito. Digo e repito! (Para o auditório) Se eu falar a verdade ele me estrangula.
+(O arauto corre de novo para fora do palco)
+FARAÓ: (sorrindo) Gosto desse garoto! Muito bom! (Para as belas) Pois não meninas, qual é o assunto com Faraó?
+DELTA: Bem, o senhor sabe, nós não somos daquelas que metem o nariz em assuntos dos outros, mas ouvimos falar de um rei hebreu bem aqui no Egito.
+SABÁ: Um Salvador... um Messias!
+FARAÓ: (furioso) Um rei? Um egípcio? Arauto, arauto do palácio! (O arauto corre para o seu lugar). Quem é o mais belo de todos?
+ARAUTO: (orgulhosamente) Pode me bater, me matar ou fazer o que quiser, mas tenho de dizer a verdade: Jesus é o mais bonito de todos!
+(Sai correndo do palco)
+FARAÓ: Maldição! Ninguém é maior do que Faraó; se aparecer alguém eu mato, eu mesmo mato!
+SABÁ: Vai matá-lo?
+(Cleópatra entra correndo pelo lado direito)
+CLEÓPATRA: Nãããããooo!
+SABÁ: Cleópatra!
+FARAÓ: Ei, que barulheira é essa? (irritado) Oh, Cleópatra, como você entra assim igual a uma criança manhosa?
+CLEÓPATRA: Ó Faraó! Por favor não faça nenhum mal ao pequenino Rei!
+DELTA: O senhor não irá matá-lo, não é mesmo?
+(Música começa)
+FARAÓ: Eu vou, eu posso, eu quero matá-lo!
+SABÁ: Mas...como?
+FARAÓ: Como? Vou mostrar como...
+! Delta pergunta ao Faraó se ele vai mesmo matar a criança.
+[musica: oh-farao]
+| Se este Bebê de fato é hebreu,
+| Quem sabe é Messias, que vou fazer?
+| Se for o Messias é o Rei dos reis
+| Eu vou dar um jeito nessa situação!
+| HEHEHEHEHE
+| CORO: CRIANÇAS - cantam
+| Ó Faraó, ó, ó, ó. Deixa-O ir em paz!
+| FARAÓ: NÃO
+| Todos – Yeah, yeah, yeah, yeah, yeah, yeah (2 x)
+| NARRADOR: “ O ARAUTO DISSE”
+| ARAUTO: Tu és o poderoso Faraó
+| Não te preocupes com um bebê!
+| Tâo pequenino indefeso é, todos te conhecem, tão famoso és!
+| CORO: CRIANÇAS
+| FARAÓ: Eu vou mandar, certo!
+| CRIANÇAS: SIM, É!
+| FARAÓ: Ele é um rei?
+| CRIANÇAS: O REI DOS REIS!
+| FARAÓ: É o Messias?
+| CRIANÇAS: SIM, É!
+| Por isso é que estamos sempre a cantar.
+| CRIANÇAS
+| Lembra Moisés há muito tempo atrás
+| Pedindo “ó deixa meu povo ir!”
+| e então o Egito muitas pragas viu
+| Será melhor deixar o bebezinho em paz!
+| CORO: CRIANÇAS
+| (na última vez)
+| Ó Faraó, ó, ó, ó. Deixa-O ir em paz!
+| FARAÓ: J A M A I S!
+| Todos – Yeah, yeah, yeah, yeah, yeah, yeah (3 x)
+- Sabá admite o erro; Delta reconhece Jesus como Rei; Cleópatra quer avisar Maria e José.
+- (As três saem correndo pela direita. Cortina fecha; volta o cenário com José dormindo e Maria arrumando.)
+FARAÓ: (muito furioso) Guardas!!!
+SABÁ: Acho que cometemos um grande erro!
+DELTA: Por quê? Se tudo for verdade, Jesus deve ser o Rei!
+CLEÓPATRA: Rápido meninas... precisamos avisar Maria e José!
+(Saem rapidamente pelo lado direito)
+(Fechar as cortinas (voltar a cena de José dormindo e Maria cuidando da casa)
+
+# Cena 5 — A volta para casa
+> José sonha que devem voltar para Nazaré. As mulheres pedem perdão e a família parte. As crianças trazem uma manjedoura, que vira tradição. O narrador faz o apelo final.
+- (Maria entra pela esquerda com Jesus acordado.)
+- José acorda: o anjo mandou voltar para Nazaré. Maria começa a arrumar as coisas.
+- (Cleópatra, Sabá e Delta entram correndo pela igreja, chamando Maria.)
+- Elas confessam que contaram ao Faraó e pedem perdão. José pede calma e confiança; Maria fala do perdão de Deus.
+(Maria entra pelo lado esquerdo com Jesus nos braços, já acordado)
+JOSÉ: (acorda repentinamente) Sim!!!
+MARIA: O que foi José? Estava sonhando de novo?
+JOSÉ: (sentando-se num banquinho) Sim. Mas não foi só um simples sonho, Maria! Foi o anjo que nos mandou aqui para o Egito. Mas desta vez o anjo me disse para voltarmos pra casa.
+MARIA: Casa?
+JOSÉ: Para Nazaré – pra nossa família, nossos amigos...
+MARIA: (animada) Oh, José podemos ir hoje à noite?
+JOSÉ: Se você quiser podemos ir agora...
+MARIA: Que bom! Preciso só de uns minutinhos!
+(Maria entrega Jesus a José e começa a colocar algumas roupas dentro da bolsa de José. Chegam, correndo pela igreja, Cleópatra. Sabá e Delta)
+CLEÓPATRA: Maria! Maria!
+JOSÉ: É Cleópatra e suas amigas
+CLEÓPATRA: Maria, você precisa arrumar suas coisas bem depressa!
+MARIA: Já estou fazendo isso.
+SABÁ: E vocês precisam sair do Egito.
+JOSÉ: É o que estamos fazendo!
+DELTA: Estão indo?
+MARIA: Sim, mas... o que aconteceu?
+SABÁ: Oh, aconteceu uma coisa horrível! Temos sido falsas com vocês...
+DELTA: … e queremos pedir perdão, Maria!
+SABÁ: Nós contamos a Faraó que Jesus é o Messias Prometido!
+CLEÓPATRA: E agora Faraó quer matar Jesus!
+JOSÉ: Calma, fiquem calmas. Não se preocupem. Deus nos protegerá.
+MARIA: Deus sempre providenciou uma forma de fugirmos, assim como Ele também nos dá o perdão.
+CLEÓPATRA: Falando em perdão, vocês nos perdoam?
+JOSÉ: Se vocês amarem a Jesus, tudo estará resolvido...
+CLEÓPATRA: Eu O amo sim.
+SABÁ: E nós também!
+DELTA: Claro. Como podemos adorar a um Faraó tão mau depois de sentirmos o amor de um Rei Celestial como Jesus?
+SABÁ: Cleópatra às vezes se porta como uma criança, mas desta vez ele estava certa sobre Jesus.
+MARIA: Estava sim. Aliás para receber Jesus precisamos nos tornar como crianças, como um bebê.
+! Delta diz que nenhum faraó da terra se compara ao amor do Rei do céu.
+[musica: um-bebe]
+| Um bebê, assim Deus veio a nós,
+| Um bebê, pra nos mostrar o Seu perfeito amor
+| Aprender a crer devemos qual criança
+| Um bebê, assim Deus veio a nós
+| Um bebê, pra nos mostrar o seu perfeito amor
+| Aprender a crer devemos qual criança de Deus
+| Das tais é o Reino Celeste
+| Foi por elas pra seu bem
+| O amor sem fim mostrando
+| Ao nascer lá em Belém
+| Um bebê, assim Deus veio a nós
+| Um bebê, pra nos mostrar o Seu perfeito amor
+| Aprender a crer devemos, qual criança
+| Um bebê, assim Deus veio a nós
+| Um bebê, pra nos mostrar o seu perfeito amor
+| Aprender a crer devemos, recebendo
+| e crendo na criança de Deus.
+- Despedidas: José manda lembranças às crianças; Maria diz que quem vê a face de Deus nunca o esquece.
+- (José e Maria saem com Jesus pelo meio da igreja.)
+- (Crianças entram pela direita com uma manjedoura embrulhada.)
+- As crianças trouxeram a manjedoura de presente e querem trazê-la todo ano; as belas propõem montá-la e contar a história do Natal sempre.
+JOSÉ: Maria, é melhor a gente ir....
+CLEÓPATRA: E as crianças? Vão ficar com saudades!
+JOSÉ: Diga as crianças que deixamos um abraço. Cleópatra!
+MARIA: Diga que Deus nos chamou e nós dissemos “SIM”! Eles vão entender direitinho...
+CLEÓPATRA: Eu sei que sim...
+DELTA: Será que vamos ver Jesus de novo?
+MARIA: Provavelmente não. Mas lembre-se; quando você olha a face de Deus nunca mais você se esquece Dele, fica pra sempre no seu coração...
+JOSÉ: Adeus minhas irmãzinhas.
+(José e Maria levando Jesus, saem pelo meio da igreja e vão embora)
+SABÁ: Tomem cuidado!
+DELTA: Vão com Deus.
+SABÁ: ( falando para as belas ) Será que eles vão conseguir fugir?
+CLEÓPATRA: Claro que sim. Deus não está somente sobre eles, mas está com eles.
+(Algumas crianças aparecem no palco, vindo da direita ficam no centro do palco)
+CRIANÇA 1: Alô!
+CRIANÇA 2: Cleópatra?
+CLEÓPATRA: São as crianças!
+DELTA: Podem entrar crianças!
+(As crianças entram, uma delas trazendo uma manjedoura embrulhada em panos)
+CRIANÇA 1: Onde estão Maria e José?
+CRIANÇA 2: Onde está Jesus?
+DELTA: Eles voltaram para Israel conforme o anjo mandou eles disseram: “SIM!”
+CRIANÇA 1: Vamos sentir saudades deles!
+CRIANÇA 2: Sim. Nós trouxemos este presente pra Jesus.
+CRIANÇA 3: No dia da festa nós não tínhamos nenhum presente pra Ele e então fomos pra casa e fizemos um.
+CLEÓPATRA: (desenrolando o pano do presente) Oh, é uma pequena manjedoura!
+CRIANÇA 1: Igual aquela em que Jesus nasceu!
+CRIANÇA 2: Nós pensávamos em trazer a manjedoura aqui todos os anos no aniversário Dele para mostrar o Bebê especial que Ele é.
+CRIANÇA 3: (tristemente) Mas agora não vai ser mais possível...
+SABÁ: Mas nos podemos.
+DELTA: Podemos o que, SABÁ?
+SABÁ: Nós podemos colocar a manjedoura aqui todo ano no aniversário Dele.
+CLEÓPATRA: É mesmo. E quando as crianças virem a manjedoura nós aproveitamos e contamos a história de Jesus.
+DELTA: É uma boa idéia Sabá! Assim todo ano podemos comemorar o Natal no Egito!
+CRIANÇA 1: Mas quem vai nos ouvir!
+SABÁ: Todos.... Adultos... Crianças...
+CLEÓPATRA: E todos que quiserem se tornar como crianças!
+(As crianças e as belas montam animadamente a manjedoura)
+(enquanto o narrador estiver falando arrumar as meninas da coreografia)
+NARRADOR: Onde você está neste natal? Num lugar distante como o Egito? Ou simplesmente distante do Salvador? Onde quer que esteja, faça mais do que imaginar-se encontrando Jesus; faça Dele o seu Príncipe da Paz, e pela primeira vez, celebrar o verdadeiro natal.
+! Narrador: onde você está neste Natal? Que Jesus seja o seu Príncipe da Paz.
+[musica: natal-no-egito-final]
+| Natal no Egito agora vale a pena!
+| Natal no Egito agora tem Jesus
+| Que veio ao mundo pra nos dar a liberdade e nos salvar!
+| Vem teu coração pra Ele dar!
+| Natal no Egito agora vale a pena!
+| Natal no Egito agora tem Jesus!
+| No Egito ou em qualquer lugar
+| Vamos todos celebrar e o amor de Cristo anunciar!
+| Todos os povos vinde adorai ao Deus na manjedoura,
+| Aos anjos e pastores juntemos nossa voz em coro!
+| Cantem ó anjos, cantem pastores ao Bebezinho
+| Na manjedoura, um suave hosana, hosana!
+| Um suave hosana, hosana!
+| Jesus Cristo já nasceu! (2 x)
+| Jesus Cristo já nasceu!

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cifras da Cantata de Natal</title>
+<meta name="claude:search" content="Leitor de cifras e roteiro para a cantata de Natal Natal no Egito: lista das músicas, roteiro por cenas com as cifras dentro, e cifra com acordes sobre a letra. Permite subir e descer o tom, aumentar a fonte, ajustar à largura da tela, rolar automaticamente e trocar entre tema claro e escuro. Parecido com um songbook ou aplicativo de cifras para músicos.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#22304b">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Source+Serif+4:wght@400;600&family=Courier+Prime:wght@400;700&family=Nunito:wght@400;700&family=Ubuntu+Mono:wght@400;700&display=swap">
+<style>
+/* Cores da Igreja Batista Shalom: azul-estrela, marinho, vinho e azul-ardósia */
+:root{color-scheme:light dark;
+  --estrela:#02afee;--marinho:#22304b;--vinho:#6e2f33;--ardosia:#678194;
+  --sans:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --bg:#ffffff;--ink:#1a2233;--mute:#5c6b78;--acorde:#9b2f37;--link:#0379ad;
+  --linha:#e3e8ee;--painel:#f2f5f8;--fala:#22304b;--dir:#6e2f33}
+/* Escuro: pelo aparelho (modo automático), pelo visualizador, ou escolhido no botão.
+   data-tema (do site) vence data-theme (do visualizador) */
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]):not([data-theme=light]){color-scheme:dark;
+  --bg:#111a2b;--ink:#edf2f7;--mute:#9fb0bf;--acorde:#3cc3f5;--link:#5fd0fa;
+  --linha:#26334d;--painel:#1a2540;--fala:#d9e4ef;--dir:#e3a3a8}}
+:root[data-theme=dark]:not([data-tema=claro]),:root[data-tema=escuro]{color-scheme:dark;
+  --bg:#111a2b;--ink:#edf2f7;--mute:#9fb0bf;--acorde:#3cc3f5;--link:#5fd0fa;
+  --linha:#26334d;--painel:#1a2540;--fala:#d9e4ef;--dir:#e3a3a8}
+:root[data-tema=claro]{color-scheme:light;
+  --bg:#ffffff;--ink:#1a2233;--mute:#5c6b78;--acorde:#9b2f37;--link:#0379ad;
+  --linha:#e3e8ee;--painel:#f2f5f8;--fala:#22304b;--dir:#6e2f33}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+button,.bt{font:inherit;color:inherit;background:var(--painel);border:1px solid var(--linha);border-radius:10px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--estrela);outline-offset:2px}
+button[aria-pressed=true]{background:var(--estrela);color:#05202e;border-color:var(--estrela)}
+header{background:linear-gradient(115deg,var(--marinho) 0%,var(--marinho) 45%,var(--vinho) 100%);color:#fff;padding:12px 16px 0}
+header .in{max-width:1000px;margin:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex}
+.logo img{height:46px;width:auto;display:block}
+header h1{font:700 clamp(19px,3.6vw,26px)/1.1 Outfit,sans-serif;margin:0;flex:1}
+header h1 small{display:block;font:400 13px Inter,sans-serif;opacity:.8;margin-top:3px}
+header button{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.abas{max-width:1000px;margin:10px auto 0;display:flex;gap:4px}
+.abas a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px 10px 0 0;font-weight:600;opacity:.8}
+.abas a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+main{max-width:1000px;margin:auto;padding:16px 16px 120px}
+#lista ol{list-style:none;margin:0;padding:0}
+#lista li a{display:flex;gap:14px;align-items:baseline;padding:14px 4px;border-bottom:1px solid var(--linha);color:inherit;text-decoration:none}
+#lista li a:hover{background:var(--painel)}
+.n{font:700 22px Outfit,sans-serif;color:var(--estrela);width:1.6em;text-align:end}
+.t{flex:1;font:500 19px Outfit,sans-serif}
+.m{color:var(--mute);font-size:14px;white-space:nowrap}
+.dica{color:var(--mute);font-size:14px}
+h2{font:700 clamp(26px,5vw,40px)/1.05 Outfit,sans-serif;margin:8px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;color:var(--mute);font-size:14px;margin-bottom:6px}
+.chips b{color:var(--ink)}
+.aviso{font-size:13px;color:var(--mute);border-left:3px solid var(--estrela);padding:2px 10px;margin:8px 0}
+.cifra{font-family:var(--mono);font-size:var(--fs,16px);line-height:1.35;overflow-x:auto;padding:12px 0 24px}
+.cifra div{white-space:pre;min-height:.7em}
+.cifra .ac{color:var(--acorde);font-weight:700}
+.cifra .an,.cifra .rot{color:var(--mute);font-weight:400}
+.cifra .secao{font-family:Outfit,sans-serif;font-weight:700;color:var(--mute);margin-top:.6em;font-size:.85em}
+.cifra .obs{color:var(--mute);font-style:italic}
+.fala{white-space:normal!important;font-family:var(--sans);font-size:.92em;color:var(--fala);background:var(--painel);border-radius:8px;padding:6px 10px;margin:.5em 0;max-width:62ch}
+.fala b{font-weight:600;color:var(--dir)}
+#roteiro{font-size:var(--fr,17px)}
+#roteiro section{border-bottom:1px solid var(--linha);padding:18px 0}
+#roteiro h3{font-size:1.4em!important}
+select{font:inherit;font-size:16px;color:inherit;background:var(--painel);border:1px solid var(--linha);border-radius:10px;min-height:44px;padding:0 8px}
+#roteiro h3{font:700 24px/1.15 Outfit,sans-serif;margin:0 0 8px}
+#roteiro .resumo{border-left:4px solid var(--estrela);padding:4px 12px;margin:0 0 12px;max-width:68ch}
+#roteiro .dir{color:var(--dir);font-style:italic;margin:.4em 0}
+#roteiro p{max-width:68ch;margin:.4em 0}
+#roteiro details{border:1px solid var(--linha);border-radius:12px;margin:10px 0;background:var(--bg)}
+#roteiro summary{cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:center;min-height:44px;list-style:none}
+#roteiro summary::-webkit-details-marker{display:none}
+#roteiro summary::before{content:"♪";color:var(--estrela);font-size:20px}
+#roteiro details[open] summary{border-bottom:1px solid var(--linha)}
+#roteiro .corpo{padding:0 14px}
+#roteiro .corpo .bt{margin:12px 0 0;color:var(--link)}
+#roteiro .modos{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+#roteiro .marca{color:var(--mute);margin:.35em 0;padding-left:14px;position:relative;max-width:68ch}
+#roteiro .marca::before{content:"•";position:absolute;left:2px;color:var(--estrela)}
+#roteiro .deixa{background:var(--painel);border-left:4px solid var(--acorde);border-radius:0 8px 8px 0;padding:6px 12px;margin:.6em 0 0;max-width:68ch}
+#roteiro .deixa b{color:var(--acorde);margin-right:6px}
+#roteiro details.quem{border-style:dashed}
+#roteiro details.quem summary::before{content:"♫";color:var(--acorde)}
+#roteiro .quem .corpo{padding:8px 14px 12px}
+#roteiro .quem p{margin:.2em 0}
+#roteiro .quem b{color:var(--dir);font-weight:600;margin-right:4px}
+#roteiro .indice{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+#roteiro .indice a{color:var(--link)}
+nav.barra{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--linha);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+nav.barra .in{max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.grupo{display:flex;align-items:center;gap:4px}
+.grupo span{min-width:3.2em;text-align:center;font-weight:600}
+.grupo label{font-size:12px;color:var(--mute);margin-right:2px}
+[hidden]{display:none!important}
+body.no-roteiro .so-musica{display:none!important}
+@media(max-width:560px){nav.barra .in{gap:4px}button{padding:0 9px}.grupo label{display:none}.logo img{height:32px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <a class="logo" href="#"><img src="logo-branco.png" alt="Igreja Batista Shalom"></a>
+    <h1>Cantata Natal no Egito<small>Cifras e roteiro · versão CACLI</small></h1>
+    <button id="tema" title="Trocar tema">Tema: automático</button>
+  </div>
+  <nav class="abas"><a href="#" id="abaMusicas">Músicas</a><a href="#roteiro" id="abaRoteiro">Roteiro</a></nav>
+</header>
+<main>
+  <section id="lista">
+    <ol id="itens"><li style="padding:14px 4px;color:var(--mute)">Carregando músicas…</li></ol>
+    <p class="dica">O tom e a fonte que você escolhe ficam só neste aparelho; não mudam para os outros.</p>
+  </section>
+  <section id="roteiro" hidden></section>
+  <section id="musica" hidden>
+    <h2 id="titulo"></h2>
+    <div class="chips" id="chips"></div>
+    <div class="aviso" id="aviso" hidden></div>
+    <div class="cifra" id="cifra"></div>
+  </section>
+</main>
+<nav class="barra" id="barra" hidden><div class="in">
+  <div class="grupo so-musica"><label>Tom</label><button id="tomMenos" aria-label="Descer meio tom">−½</button><span id="tom">–</span><button id="tomMais" aria-label="Subir meio tom">+½</button><button id="tomOrig" aria-label="Voltar ao tom original" title="Tom original">↺</button></div>
+  <div class="grupo"><label>Fonte</label><button id="fMenos" aria-label="Diminuir fonte">A−</button><button id="fMais" aria-label="Aumentar fonte">A+</button><button id="ajustar" class="so-musica" aria-pressed="false" title="Ajustar à largura da tela">Ajustar</button><select id="familia" aria-label="Tipo de letra"><option value="moderna">Moderna</option><option value="legivel">Alta legibilidade</option><option value="classica">Clássica</option><option value="arredondada">Arredondada</option></select></div>
+  <div class="grupo"><button id="rolar" aria-pressed="false" title="Rolagem automática">▶ Rolar</button><button id="vel" title="Velocidade da rolagem">1×</button></div>
+  <div class="grupo so-musica"><button id="ant" aria-label="Anterior">‹</button><button id="prox" aria-label="Próxima">›</button></div>
+</div></nav>
+<script src="cifra.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const CHAVE = 'cifras-natal:v1';
+let pref = { fonte: 16, ajustar: false, tema: 'auto', roteiro: 'resumo', familia: 'moderna', tons: {} };
+try { Object.assign(pref, JSON.parse(localStorage.getItem(CHAVE)) || {}); } catch (e) {}
+if (pref.palco) { pref.tema = 'escuro'; delete pref.palco; }
+const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(pref)); } catch (e) {} };
+
+let musicas = [], cenas = [], atual = null, vista = 'lista';
+
+// Tema: automático (segue o aparelho), claro ou escuro
+const FAMILIAS = {
+  moderna: ['Inter,system-ui,sans-serif', '"JetBrains Mono",ui-monospace,monospace'],
+  legivel: ['"Atkinson Hyperlegible",system-ui,sans-serif', '"Atkinson Hyperlegible Mono",ui-monospace,monospace'],
+  classica: ['"Source Serif 4",Georgia,serif', '"Courier Prime","Courier New",monospace'],
+  arredondada: ['Nunito,system-ui,sans-serif', '"Ubuntu Mono",ui-monospace,monospace']
+};
+function aplicarFamilia() {
+  const f = FAMILIAS[pref.familia] || FAMILIAS.moderna;
+  document.documentElement.style.setProperty('--sans', f[0]);
+  document.documentElement.style.setProperty('--mono', f[1]);
+  $('familia').value = FAMILIAS[pref.familia] ? pref.familia : 'moderna';
+  if (atual && pref.ajustar) setTimeout(aplicarFonte, 300);
+}
+$('familia').onchange = (e) => { pref.familia = e.target.value; salvar(); aplicarFamilia(); };
+const TEMAS = { auto: 'automático', claro: 'claro', escuro: 'escuro' };
+function aplicarTema() {
+  const r = document.documentElement;
+  if (pref.tema === 'auto') delete r.dataset.tema; else r.dataset.tema = pref.tema;
+  $('tema').textContent = 'Tema: ' + TEMAS[pref.tema];
+}
+$('tema').onclick = () => { const k = Object.keys(TEMAS); pref.tema = k[(k.indexOf(pref.tema) + 1) % k.length]; salvar(); aplicarTema(); };
+
+function renderLista() {
+  $('itens').innerHTML = musicas.map((m, i) => `<li><a href="#${esc(m.id)}"><span class="n">${i + 1}</span><span class="t">${esc(m.titulo)}</span><span class="m">${m.meta.tom ? 'Tom ' + esc(m.meta.tom) : ''}${m.meta.bpm ? ' · ' + m.meta.bpm + ' bpm' : ''}</span></a></li>`).join('');
+}
+
+function linhaAcordes(texto, passos, bemol) {
+  return Cifra.transporLinha(texto, passos, bemol).map((p) => p.espaco + `<span class="${p.tipo === 'acorde' ? 'ac' : 'an'}">${esc(p.texto)}</span>`).join('');
+}
+
+// HTML da cifra de uma música, no tom salvo neste aparelho
+function htmlCifra(m) {
+  const passos = pref.tons[m.id] || 0;
+  const bemol = Cifra.usaBemois(Cifra.lerTom(Cifra.nomeTom(m.meta.tom, passos)));
+  return m.linhas.map((l) => {
+    if (l.tipo === 'vazia') return '<div></div>';
+    if (l.tipo === 'acordes') return `<div>${l.rotulo ? `<span class="rot">${esc(l.rotulo)}: </span>` : ''}${linhaAcordes(l.texto, passos, bemol)}</div>`;
+    if (l.tipo === 'fala') return `<div class="fala"><b>${esc(l.quem)}</b> — ${esc(l.texto)}</div>`;
+    return `<div class="${l.tipo}">${esc(l.texto)}</div>`;
+  }).join('');
+}
+const tomAtual = (m) => Cifra.nomeTom(m.meta.tom, pref.tons[m.id] || 0);
+
+function renderCifra() {
+  const m = atual, passos = pref.tons[m.id] || 0, tomNovo = tomAtual(m);
+  $('tom').textContent = m.meta.tom ? tomNovo : (passos > 0 ? '+' : '') + passos;
+  $('chips').innerHTML = [
+    m.meta.tom && `<span>Tom <b>${esc(tomNovo)}</b>${passos ? ` (original ${esc(m.meta.tom)})` : ''}</span>`,
+    m.meta.bpm && `<span><b>${m.meta.bpm}</b> bpm</span>`,
+    m.meta.compasso && `<span>Compasso <b>${esc(m.meta.compasso)}</b></span>`
+  ].filter(Boolean).join('<span>·</span>');
+  $('cifra').innerHTML = htmlCifra(m);
+  aplicarFonte();
+}
+
+// Roteiro: cenas com resumo, falas, direções e as cifras dentro
+function lerRoteiro(texto) {
+  const out = []; let cena = null;
+  for (const bruta of texto.replace(/\r/g, '').split('\n')) {
+    const l = bruta.trim();
+    if (!l || l.startsWith('//')) continue;
+    if (l.startsWith('# ')) { cena = { titulo: l.slice(2).trim(), itens: [] }; out.push(cena); continue; }
+    if (!cena) { cena = { titulo: 'Início', itens: [] }; out.push(cena); }
+    let r;
+    const ult = cena.itens[cena.itens.length - 1];
+    if (l.startsWith('|')) { if (ult && ult.tipo === 'musica') ult.letra.push(l.slice(1).trim()); continue; }
+    if ((r = /^\[musica:\s*([\w-]+)\s*\]$/i.exec(l))) cena.itens.push({ tipo: 'musica', id: r[1], letra: [] });
+    else if (l.startsWith('>')) cena.itens.push({ tipo: 'resumo', texto: l.slice(1).trim() });
+    else if (l.startsWith('- ')) cena.itens.push({ tipo: 'marca', texto: l.slice(2).trim() });
+    else if (l.startsWith('!')) cena.itens.push({ tipo: 'deixa', texto: l.slice(1).trim() });
+    else if (/^\(.*\)$/.test(l)) cena.itens.push({ tipo: 'dir', texto: l });
+    else if ((r = /^([A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9 ]{1,24}):\s*(.+)$/.exec(l))) cena.itens.push({ tipo: 'fala', quem: r[1], texto: r[2] });
+    else cena.itens.push({ tipo: 'texto', texto: l });
+  }
+  return out;
+}
+
+function renderRoteiro() {
+  const abertos = new Set([...document.querySelectorAll('#roteiro details[open]')].map((d) => d.dataset.id));
+  const temFalas = cenas.some((c) => c.itens.some((it) => it.tipo === 'fala'));
+  const completo = temFalas && pref.roteiro === 'completo';
+  $('roteiro').innerHTML = `<h2>Roteiro</h2>` + (temFalas ? `<div class="modos" role="group" aria-label="Modo do roteiro"><button data-modo="resumo" aria-pressed="${!completo}">Resumo com deixas</button><button data-modo="completo" aria-pressed="${completo}">Falas completas</button></div>` : '') +
+    `<div class="indice">${cenas.map((c, i) => `<a href="#roteiro" data-cena="${i}">${esc(c.titulo)}</a>`).join('<span>·</span>')}</div>` +
+    cenas.map((c, i) => { const falasCena = c.itens.some((it) => it.tipo === 'fala'); return `<section id="cena-${i}"><h3>${esc(c.titulo)}</h3>${c.itens.map((it) => {
+      if (it.tipo === 'marca') return completo && falasCena ? '' : `<p class="marca">${esc(it.texto)}</p>`;
+      if (['fala', 'dir', 'texto'].includes(it.tipo) && !completo) return '';
+      if (it.tipo === 'deixa') return `<p class="deixa"><b>Deixa</b> ${esc(it.texto)}</p>`;
+      if (it.tipo === 'resumo') return `<p class="resumo">${esc(it.texto)}</p>`;
+      if (it.tipo === 'dir') return `<p class="dir">${esc(it.texto)}</p>`;
+      if (it.tipo === 'fala') return `<div class="fala"><b>${esc(it.quem)}</b> — ${esc(it.texto)}</div>`;
+      if (it.tipo === 'texto') return `<p>${esc(it.texto)}</p>`;
+      const m = musicas.find((x) => x.id === it.id);
+      if (!m) return `<p class="dir">Música não encontrada: ${esc(it.id)}</p>`;
+      const n = musicas.indexOf(m) + 1;
+      const letra = completo && it.letra.length ? `<details class="quem" data-id="q-${esc(m.id)}"${abertos.has('q-' + m.id) ? ' open' : ''}><summary><span class="t">Letra do roteiro (quem canta cada parte)</span></summary><div class="corpo">${it.letra.map((x) => { const f = /^([A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9 -]{1,24}):\s*(.+)$/.exec(x); return f ? `<p><b>${esc(f[1])}</b> ${esc(f[2])}</p>` : /^\(.*\)$/.test(x) ? `<p class="dir">${esc(x)}</p>` : `<p>${esc(x)}</p>`; }).join('')}</div></details>` : '';
+      return letra + `<details data-id="${esc(m.id)}"${abertos.has(m.id) ? ' open' : ''}><summary><span class="t">${n}. ${esc(m.titulo)}</span><span class="m">${m.meta.tom ? 'Tom ' + esc(tomAtual(m)) : ''}</span></summary><div class="corpo"><a class="bt" href="#${esc(m.id)}">Abrir com controles de tom e fonte</a><div class="cifra" style="--fs:${pref.fonte}px">${htmlCifra(m)}</div></div></details>`;
+    }).join('')}</section>`; }).join('');
+}
+$('roteiro').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-modo]');
+  if (b) { pref.roteiro = b.dataset.modo; salvar(); renderRoteiro(); return; }
+  const a = e.target.closest('[data-cena]');
+  if (a) { e.preventDefault(); $('cena-' + a.dataset.cena).scrollIntoView({ behavior: 'smooth' }); }
+});
+
+function aplicarFonte() {
+  let fs = pref.fonte;
+  if (pref.ajustar && atual) {
+    const largura = $('cifra').clientWidth;
+    const maior = Math.max(20, ...atual.linhas.filter((l) => l.tipo !== 'fala' && l.texto).map((l) => (l.rotulo ? l.rotulo.length + 2 : 0) + l.texto.length));
+    fs = Math.max(10, Math.min(28, Math.floor(largura / (maior * 0.61))));
+  }
+  $('cifra').style.setProperty('--fs', fs + 'px');
+  $('roteiro').style.setProperty('--fr', (pref.fonte + 1) + 'px');
+  document.querySelectorAll('#roteiro .cifra').forEach((c) => c.style.setProperty('--fs', pref.fonte + 'px'));
+  $('ajustar').setAttribute('aria-pressed', pref.ajustar);
+}
+
+let rolagemRoteiro = 0;
+function mostrar() {
+  pararRolagem();
+  const id = location.hash.slice(1);
+  if (vista === 'roteiro') rolagemRoteiro = window.scrollY;
+  atual = musicas.find((m) => m.id === id) || null;
+  vista = atual ? 'musica' : id === 'roteiro' ? 'roteiro' : 'lista';
+  $('lista').hidden = vista !== 'lista'; $('roteiro').hidden = vista !== 'roteiro'; $('musica').hidden = vista !== 'musica';
+  $('barra').hidden = vista === 'lista';
+  document.body.classList.toggle('no-roteiro', vista === 'roteiro');
+  $('abaMusicas').setAttribute('aria-current', vista !== 'roteiro' ? 'page' : 'false');
+  $('abaRoteiro').setAttribute('aria-current', vista === 'roteiro' ? 'page' : 'false');
+  if (vista === 'roteiro') { document.title = 'Roteiro · Cantata de Natal'; renderRoteiro(); aplicarFonte(); window.scrollTo(0, rolagemRoteiro); return; }
+  if (!atual) { document.title = 'Cifras da Cantata de Natal'; window.scrollTo(0, 0); return; }
+  document.title = atual.titulo + ' · Cifras';
+  $('titulo').textContent = atual.titulo;
+  $('aviso').hidden = !atual.obs; $('aviso').textContent = atual.obs || '';
+  renderCifra();
+  window.scrollTo(0, 0);
+}
+
+function mudarTom(d) {
+  if (!atual) return;
+  const v = d === 0 ? 0 : ((pref.tons[atual.id] || 0) + d + 18) % 12 - 6;
+  if (v) pref.tons[atual.id] = v; else delete pref.tons[atual.id];
+  salvar(); renderCifra();
+}
+function mudarFonte(d) { pref.fonte = Math.max(10, Math.min(36, pref.fonte + d)); if (vista === 'musica') pref.ajustar = false; salvar(); aplicarFonte(); }
+function irPara(d) { const i = musicas.indexOf(atual) + d; if (musicas[i]) location.hash = musicas[i].id; }
+
+// Rolagem automática
+const VELS = [1, 1.5, 2, 3, 0.5]; let vi = 0, rolando = false, ultimo = 0, resto = 0;
+function passo(t) {
+  if (!rolando) return;
+  if (ultimo) { resto += (t - ultimo) * 0.025 * VELS[vi]; const px = Math.floor(resto); if (px) { window.scrollBy(0, px); resto -= px; } }
+  ultimo = t;
+  if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) return pararRolagem();
+  requestAnimationFrame(passo);
+}
+function pararRolagem() { rolando = false; ultimo = 0; $('rolar').setAttribute('aria-pressed', 'false'); $('rolar').textContent = '▶ Rolar'; }
+$('rolar').onclick = () => { if (rolando) return pararRolagem(); rolando = true; $('rolar').setAttribute('aria-pressed', 'true'); $('rolar').textContent = '❚❚ Parar'; requestAnimationFrame(passo); };
+$('vel').onclick = () => { vi = (vi + 1) % VELS.length; $('vel').textContent = VELS[vi] + '×'; };
+
+$('tomMenos').onclick = () => mudarTom(-1);
+$('tomMais').onclick = () => mudarTom(1);
+$('tomOrig').onclick = () => mudarTom(0);
+$('fMenos').onclick = () => mudarFonte(-1);
+$('fMais').onclick = () => mudarFonte(1);
+$('ajustar').onclick = () => { pref.ajustar = !pref.ajustar; salvar(); aplicarFonte(); };
+$('ant').onclick = () => irPara(-1);
+$('prox').onclick = () => irPara(1);
+const ro = new ResizeObserver(() => { if (pref.ajustar && atual) aplicarFonte(); }); ro.observe($('cifra'));
+window.addEventListener('hashchange', mostrar);
+document.addEventListener('keydown', (e) => {
+  if (!atual || e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowRight') irPara(1); else if (e.key === 'ArrowLeft') irPara(-1);
+  else if (e.key === ' ') { e.preventDefault(); $('rolar').click(); }
+});
+aplicarTema(); aplicarFamilia();
+// Modo offline (no GitHub Pages; o visualizador do Claude não permite service worker)
+try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+
+(async () => {
+  try {
+    const lista = await fetch('cifras/musicas.json').then((r) => r.json());
+    musicas = await Promise.all(lista.map(async (m) => {
+      const texto = await fetch('cifras/' + m.arquivo).then((r) => r.text());
+      const { meta, corpo } = Cifra.lerCabecalho(texto);
+      if (m.tom) meta.tom = m.tom;
+      if ('bpm' in m) meta.bpm = m.bpm;
+      return { ...m, meta, linhas: Cifra.analisar(corpo) };
+    }));
+    try { cenas = lerRoteiro(await fetch('cifras/roteiro.txt').then((r) => r.text())); } catch (e) { cenas = []; }
+    renderLista(); mostrar();
+  } catch (e) {
+    $('itens').innerHTML = '<li style="padding:14px 4px">Não foi possível carregar as cifras. Verifique a conexão e recarregue a página.</li>';
+  }
+})();
+}
+</script>
+</body>
+</html>
