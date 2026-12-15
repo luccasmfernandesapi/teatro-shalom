@@ -2,11 +2,11 @@
   {"id": "natal-no-egito", "arquivo": "01-natal-no-egito.txt", "titulo": "Natal no Egito"},
   {"id": "foi-deus", "arquivo": "02-foi-deus.txt", "titulo": "Foi Deus"},
   {"id": "voce-nao-e-daqui", "arquivo": "03-voce-nao-e-daqui.txt", "titulo": "Você Não É Daqui!"},
-  {"id": "principe-da-paz", "arquivo": "04-principe-da-paz.txt", "titulo": "Príncipe da Paz", "tom": "G", "obs": "O documento diz Tom F, mas os acordes estão em G (modula para A no final)."},
+  {"id": "principe-da-paz", "arquivo": "04-principe-da-paz.txt", "titulo": "Príncipe da Paz"},
   {"id": "cancao-de-aniversario", "arquivo": "05-cancao-de-aniversario.txt", "titulo": "Canção de Aniversário"},
   {"id": "historia-do-natal", "arquivo": "06-a-historia-do-natal-em-cancao.txt", "titulo": "A História do Natal em Canção"},
   {"id": "sim", "arquivo": "07-sim.txt", "titulo": "SIM"},
   {"id": "oh-farao", "arquivo": "08-oh-farao.txt", "titulo": "Oh, Faraó"},
   {"id": "um-bebe", "arquivo": "09-um-bebe.txt", "titulo": "Um Bebê"},
-  {"id": "natal-no-egito-final", "arquivo": "10-natal-no-egito-final.txt", "titulo": "Natal no Egito (Final)", "tom": "Fm", "bpm": null, "obs": "O cabeçalho do documento repete o da música Um Bebê (Tom Eb, 73 bpm); os acordes estão em Fm."}
+  {"id": "natal-no-egito-final", "arquivo": "10-natal-no-egito-final.txt", "titulo": "Natal no Egito (Final)"}
 ]
