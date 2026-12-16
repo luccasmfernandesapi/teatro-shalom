@@ -44,7 +44,7 @@ header button{background:transparent;border-color:rgba(255,255,255,.35);color:#f
 .abas{max-width:1000px;margin:10px auto 0;display:flex;gap:4px}
 .abas a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px 10px 0 0;font-weight:600;opacity:.8}
 .abas a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
-main{max-width:1000px;margin:auto;padding:16px 16px 120px}
+main{max-width:1000px;margin:auto;padding:16px 16px 32px}
 #lista ol{list-style:none;margin:0;padding:0}
 #lista li a{display:flex;gap:14px;align-items:baseline;padding:14px 4px;border-bottom:1px solid var(--linha);color:inherit;text-decoration:none}
 #lista li a:hover{background:var(--painel)}
@@ -97,16 +97,26 @@ select{font:inherit;font-size:16px;color:inherit;background:var(--painel);border
 #roteiro .quem b{color:var(--dir);font-weight:600;margin-right:4px}
 #roteiro .indice{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
 #roteiro .indice a{color:var(--link)}
-nav.barra{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--linha);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
-nav.barra .in{max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
-.grupo{display:flex;align-items:center;gap:4px}
-.grupo span{min-width:3.2em;text-align:center;font-weight:600}
-.grupo label{font-size:12px;color:var(--mute);margin-right:2px}
-#metro.batida{outline:3px solid var(--estrela);outline-offset:1px}
-#metro.forte{background:var(--estrela);color:#05202e}
+nav.barra{position:fixed;inset:auto 0 0 0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--linha);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+nav.barra .in{max-width:560px;margin:auto;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.seg{display:flex;align-items:center;gap:2px;background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:2px}
+.seg button{border:0;background:transparent;min-width:44px}
+.seg button[aria-pressed=true]{background:var(--estrela);color:#05202e}
+.seg span{min-width:3em;text-align:center;font-weight:700}
+.tomseg span{color:var(--acorde);font-family:var(--mono)}
+button.ico{width:48px;padding:0;font-weight:700}
+#metro{min-width:72px;font-variant-numeric:tabular-nums}
+.painel{max-width:560px;margin:0 auto 8px;display:grid;gap:8px;padding:4px 0 10px;border-bottom:1px solid var(--linha)}
+.painel .linha{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.painel .rotulo{font-size:14px;color:var(--mute)}
+.painel select{min-width:0;flex:0 1 60%}
+.navmus{display:flex;justify-content:space-between;gap:8px;margin:8px 0 0}
+.navmus button{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.navmus button:empty{visibility:hidden}
+main{padding-bottom:calc(var(--barra-h,0px) + 32px)!important}
 [hidden]{display:none!important}
 body.no-roteiro .so-musica{display:none!important}
-@media(max-width:560px){nav.barra .in{gap:4px}button{padding:0 9px}.grupo label{display:none}.logo img{height:32px}}
+@media(max-width:560px){.logo img{height:32px}}
 </style>
 </head>
 <body>
@@ -129,15 +139,24 @@ body.no-roteiro .so-musica{display:none!important}
     <div class="chips" id="chips"></div>
     <div class="aviso" id="aviso" hidden></div>
     <div class="cifra" id="cifra"></div>
+    <div class="navmus"><button id="ant"></button><button id="prox"></button></div>
   </section>
 </main>
-<nav class="barra" id="barra" hidden><div class="in">
-  <div class="grupo so-musica"><label>Tom</label><button id="tomMenos" aria-label="Descer meio tom">−½</button><span id="tom">–</span><button id="tomMais" aria-label="Subir meio tom">+½</button><button id="tomOrig" aria-label="Voltar ao tom original" title="Tom original">↺</button></div>
-  <div class="grupo"><label>Fonte</label><button id="fMenos" aria-label="Diminuir fonte">A−</button><button id="fMais" aria-label="Aumentar fonte">A+</button><button id="ajustar" class="so-musica" aria-pressed="false" title="Ajustar à largura da tela">Ajustar</button><button id="quebra" aria-pressed="true" title="Quebrar linhas longas sem desalinhar os acordes">Quebrar linhas</button><select id="familia" aria-label="Tipo de letra"><option value="moderna">Moderna</option><option value="legivel">Alta legibilidade</option><option value="classica">Clássica</option><option value="arredondada">Arredondada</option></select></div>
-  <div class="grupo"><button id="rolar" aria-pressed="false" title="Rolagem automática">▶ Rolar</button><button id="vel" title="Velocidade da rolagem">1×</button></div>
-  <div class="grupo so-musica"><button id="metro" aria-pressed="false" title="Metrônomo no bpm da música">♩ –</button></div>
-  <div class="grupo so-musica"><button id="ant" aria-label="Anterior">‹</button><button id="prox" aria-label="Próxima">›</button></div>
-</div></nav>
+<nav class="barra" id="barra" hidden>
+  <div class="painel" id="painel" hidden>
+    <div class="linha"><span class="rotulo">Tamanho</span><div class="seg"><button id="fMenos" aria-label="Diminuir fonte">A−</button><span id="fTam">16</span><button id="fMais" aria-label="Aumentar fonte">A+</button></div></div>
+    <div class="linha"><span class="rotulo">Letra</span><select id="familia" aria-label="Tipo de letra"><option value="moderna">Moderna</option><option value="legivel">Alta legibilidade</option><option value="classica">Clássica</option><option value="arredondada">Arredondada</option></select></div>
+    <div class="linha"><span class="rotulo">Linhas longas</span><div class="seg"><button id="quebra" aria-pressed="true">Quebrar</button><button id="ajustar" class="so-musica" aria-pressed="false" title="Ajustar à largura da tela">Caber na tela</button></div></div>
+    <div class="linha"><span class="rotulo">Rolagem</span><div class="seg"><button id="vel" title="Velocidade da rolagem">Velocidade 1×</button></div></div>
+    <div class="linha so-musica"><span class="rotulo">Tom</span><div class="seg"><button id="tomOrig" title="Voltar ao tom original">↺ Tom original</button></div></div>
+  </div>
+  <div class="in">
+    <div class="seg tomseg so-musica" role="group" aria-label="Tom"><button id="tomMenos" aria-label="Descer meio tom">−</button><span id="tom" aria-live="polite">–</span><button id="tomMais" aria-label="Subir meio tom">+</button></div>
+    <button id="rolar" class="ico" aria-pressed="false" aria-label="Rolagem automática">▶</button>
+    <button id="metro" class="so-musica" aria-pressed="false" title="Metrônomo no bpm da música">♩ –</button>
+    <button id="ajustes" class="ico" aria-expanded="false" aria-controls="painel" aria-label="Ajustes de leitura">Aa</button>
+  </div>
+</nav>
 <script src="cifra.js"></script>
 <script>
 {
@@ -314,6 +333,7 @@ function aplicarFonte() {
   $('roteiro').style.setProperty('--fr', (pref.fonte + 1) + 'px');
   document.querySelectorAll('#roteiro .cifra').forEach((c) => c.style.setProperty('--fs', pref.fonte + 'px'));
   $('ajustar').setAttribute('aria-pressed', pref.ajustar);
+  $('fTam').textContent = pref.ajustar && atual ? 'auto' : pref.fonte;
 }
 
 let rolagemRoteiro = 0;
@@ -325,6 +345,7 @@ function mostrar() {
   vista = atual ? 'musica' : id === 'roteiro' ? 'roteiro' : 'lista';
   $('lista').hidden = vista !== 'lista'; $('roteiro').hidden = vista !== 'roteiro'; $('musica').hidden = vista !== 'musica';
   $('barra').hidden = vista === 'lista';
+  document.documentElement.style.setProperty('--barra-h', ($('barra').hidden ? 0 : $('barra').offsetHeight) + 'px');
   document.body.classList.toggle('no-roteiro', vista === 'roteiro');
   $('abaMusicas').setAttribute('aria-current', vista !== 'roteiro' ? 'page' : 'false');
   $('abaRoteiro').setAttribute('aria-current', vista === 'roteiro' ? 'page' : 'false');
@@ -334,6 +355,9 @@ function mostrar() {
   $('titulo').textContent = atual.titulo;
   $('aviso').hidden = !atual.obs; $('aviso').textContent = atual.obs || '';
   renderCifra(); atualizarMetro();
+  const k = musicas.indexOf(atual);
+  $('ant').textContent = musicas[k - 1] ? '‹ ' + musicas[k - 1].titulo : '';
+  $('prox').textContent = musicas[k + 1] ? musicas[k + 1].titulo + ' ›' : '';
   window.scrollTo(0, 0);
 }
 
@@ -397,9 +421,9 @@ function passo(t) {
   if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) return pararRolagem();
   requestAnimationFrame(passo);
 }
-function pararRolagem() { rolando = false; ultimo = 0; $('rolar').setAttribute('aria-pressed', 'false'); $('rolar').textContent = '▶ Rolar'; }
-$('rolar').onclick = () => { if (rolando) return pararRolagem(); rolando = true; $('rolar').setAttribute('aria-pressed', 'true'); $('rolar').textContent = '❚❚ Parar'; requestAnimationFrame(passo); };
-$('vel').onclick = () => { vi = (vi + 1) % VELS.length; $('vel').textContent = VELS[vi] + '×'; };
+function pararRolagem() { rolando = false; ultimo = 0; $('rolar').setAttribute('aria-pressed', 'false'); $('rolar').textContent = '▶'; }
+$('rolar').onclick = () => { if (rolando) return pararRolagem(); rolando = true; $('rolar').setAttribute('aria-pressed', 'true'); $('rolar').textContent = '❚❚'; requestAnimationFrame(passo); };
+$('vel').onclick = () => { vi = (vi + 1) % VELS.length; $('vel').textContent = 'Velocidade ' + VELS[vi] + '×'; };
 
 $('tomMenos').onclick = () => mudarTom(-1);
 $('tomMais').onclick = () => mudarTom(1);
@@ -410,6 +434,8 @@ $('quebra').onclick = () => { pref.quebra = !pref.quebra; salvar(); $('quebra').
 $('ajustar').onclick = () => { pref.ajustar = !pref.ajustar; salvar(); aplicarFonte(); };
 $('ant').onclick = () => irPara(-1);
 $('prox').onclick = () => irPara(1);
+$('ajustes').onclick = () => { const p = $('painel'); p.hidden = !p.hidden; $('ajustes').setAttribute('aria-expanded', !p.hidden); $('ajustes').setAttribute('aria-pressed', !p.hidden); };
+const roBarra = new ResizeObserver(() => document.documentElement.style.setProperty('--barra-h', ($('barra').hidden ? 0 : $('barra').offsetHeight) + 'px')); roBarra.observe($('barra'));
 const ro = new ResizeObserver(() => { if (pref.ajustar && atual) aplicarFonte(); }); ro.observe($('cifra'));
 window.addEventListener('hashchange', mostrar);
 document.addEventListener('keydown', (e) => {
