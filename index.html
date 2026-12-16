@@ -58,6 +58,12 @@ h2{font:700 clamp(26px,5vw,40px)/1.05 Outfit,sans-serif;margin:8px 0 6px}
 .aviso{font-size:13px;color:var(--mute);border-left:3px solid var(--estrela);padding:2px 10px;margin:8px 0}
 .cifra{font-family:var(--mono);font-size:var(--fs,16px);line-height:1.35;overflow-x:auto;padding:12px 0 24px}
 .cifra div{white-space:pre;min-height:.7em}
+.cifra .quebra div{white-space:pre-wrap}
+.cifra .quebra .pares{white-space:normal}
+.cifra div.quebra{white-space:normal}
+.par{display:inline-block;vertical-align:top;white-space:pre}
+.par .pc,.par .pl{display:block}
+.par .pc{font-weight:700}
 .cifra .ac{color:var(--acorde);font-weight:700}
 .cifra .an,.cifra .rot{color:var(--mute);font-weight:400}
 .cifra .secao{font-family:Outfit,sans-serif;font-weight:700;color:var(--mute);margin-top:.6em;font-size:.85em}
@@ -127,7 +133,7 @@ body.no-roteiro .so-musica{display:none!important}
 </main>
 <nav class="barra" id="barra" hidden><div class="in">
   <div class="grupo so-musica"><label>Tom</label><button id="tomMenos" aria-label="Descer meio tom">−½</button><span id="tom">–</span><button id="tomMais" aria-label="Subir meio tom">+½</button><button id="tomOrig" aria-label="Voltar ao tom original" title="Tom original">↺</button></div>
-  <div class="grupo"><label>Fonte</label><button id="fMenos" aria-label="Diminuir fonte">A−</button><button id="fMais" aria-label="Aumentar fonte">A+</button><button id="ajustar" class="so-musica" aria-pressed="false" title="Ajustar à largura da tela">Ajustar</button><select id="familia" aria-label="Tipo de letra"><option value="moderna">Moderna</option><option value="legivel">Alta legibilidade</option><option value="classica">Clássica</option><option value="arredondada">Arredondada</option></select></div>
+  <div class="grupo"><label>Fonte</label><button id="fMenos" aria-label="Diminuir fonte">A−</button><button id="fMais" aria-label="Aumentar fonte">A+</button><button id="ajustar" class="so-musica" aria-pressed="false" title="Ajustar à largura da tela">Ajustar</button><button id="quebra" aria-pressed="true" title="Quebrar linhas longas sem desalinhar os acordes">Quebrar linhas</button><select id="familia" aria-label="Tipo de letra"><option value="moderna">Moderna</option><option value="legivel">Alta legibilidade</option><option value="classica">Clássica</option><option value="arredondada">Arredondada</option></select></div>
   <div class="grupo"><button id="rolar" aria-pressed="false" title="Rolagem automática">▶ Rolar</button><button id="vel" title="Velocidade da rolagem">1×</button></div>
   <div class="grupo so-musica"><button id="metro" aria-pressed="false" title="Metrônomo no bpm da música">♩ –</button></div>
   <div class="grupo so-musica"><button id="ant" aria-label="Anterior">‹</button><button id="prox" aria-label="Próxima">›</button></div>
@@ -138,7 +144,7 @@ body.no-roteiro .so-musica{display:none!important}
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const CHAVE = 'cifras-natal:v1';
-let pref = { fonte: 16, ajustar: false, tema: 'auto', roteiro: 'resumo', familia: 'moderna', tons: {} };
+let pref = { fonte: 16, ajustar: false, quebra: true, tema: 'auto', roteiro: 'resumo', familia: 'moderna', tons: {} };
 try { Object.assign(pref, JSON.parse(localStorage.getItem(CHAVE)) || {}); } catch (e) {}
 if (pref.palco) { pref.tema = 'escuro'; delete pref.palco; }
 const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(pref)); } catch (e) {} };
@@ -172,20 +178,66 @@ function renderLista() {
   $('itens').innerHTML = musicas.map((m, i) => `<li><a href="#${esc(m.id)}"><span class="n">${i + 1}</span><span class="t">${esc(m.titulo)}</span><span class="m">${m.meta.tom ? 'Tom ' + esc(m.meta.tom) : ''}${m.meta.bpm ? ' · ' + m.meta.bpm + ' bpm' : ''}</span></a></li>`).join('');
 }
 
-function linhaAcordes(texto, passos, bemol) {
-  return Cifra.transporLinha(texto, passos, bemol).map((p) => p.espaco + `<span class="${p.tipo === 'acorde' ? 'ac' : 'an'}">${esc(p.texto)}</span>`).join('');
+
+// HTML da cifra de uma música, no tom salvo neste aparelho
+// Acordes transpostos como texto + tipo de cada caractere (para colorir depois de cortar)
+function acordesComTipos(texto, passos, bemol) {
+  let str = '', tipos = [];
+  for (const p of Cifra.transporLinha(texto, passos, bemol)) {
+    str += p.espaco + p.texto;
+    tipos.push(...Array(p.espaco.length).fill(''), ...Array(p.texto.length).fill(p.tipo === 'acorde' ? 'ac' : 'an'));
+  }
+  return { str, tipos };
+}
+function pintar(str, tipos, ini, fim) {
+  let h = '', i = ini;
+  while (i < fim) {
+    const t = tipos[i] || '';
+    let j = i; while (j < fim && (tipos[j] || '') === t) j++;
+    const pedaco = esc(str.slice(i, j));
+    h += t ? `<span class="${t}">${pedaco}</span>` : pedaco;
+    i = j;
+  }
+  return h;
+}
+// Par acorde + letra cortado nas palavras da letra; cada pedaço leva os acordes de cima
+function htmlPar(ac, letra) {
+  const n = Math.max(ac.str.length, letra.length);
+  const L = letra.padEnd(n), A = ac.str.padEnd(n);
+  const cortes = [0];
+  for (let i = 1; i < n; i++) {
+    const comecaPalavra = L[i] !== ' ' && L[i - 1] === ' ';
+    const acordeAqui = A[i] !== ' ' && A[i - 1] === ' ' && L[i - 1] === ' ';
+    // não corta no meio de um acorde
+    if ((comecaPalavra || acordeAqui) && !(A[i] !== ' ' && A[i - 1] !== ' ')) cortes.push(i);
+  }
+  cortes.push(n);
+  let h = '';
+  for (let k = 0; k < cortes.length - 1; k++) {
+    const a = cortes[k], b = cortes[k + 1];
+    h += `<span class="par"><span class="pc">${pintar(A, ac.tipos, a, b) || ' '}</span><span class="pl">${esc(L.slice(a, b))}</span></span>`;
+  }
+  return `<div class="pares">${h}</div>`;
 }
 
 // HTML da cifra de uma música, no tom salvo neste aparelho
 function htmlCifra(m) {
   const passos = pref.tons[m.id] || 0;
   const bemol = Cifra.usaBemois(Cifra.lerTom(Cifra.nomeTom(m.meta.tom, passos)));
-  return m.linhas.map((l) => {
-    if (l.tipo === 'vazia') return '<div></div>';
-    if (l.tipo === 'acordes') return `<div>${l.rotulo ? `<span class="rot">${esc(l.rotulo)}: </span>` : ''}${linhaAcordes(l.texto, passos, bemol)}</div>`;
-    if (l.tipo === 'fala') return `<div class="fala"><b>${esc(l.quem)}</b> — ${esc(l.texto)}</div>`;
-    return `<div class="${l.tipo}">${esc(l.texto)}</div>`;
-  }).join('');
+  const out = [];
+  for (let i = 0; i < m.linhas.length; i++) {
+    const l = m.linhas[i], prox = m.linhas[i + 1];
+    if (l.tipo === 'vazia') { out.push('<div></div>'); continue; }
+    if (l.tipo === 'acordes') {
+      const ac = acordesComTipos(l.texto, passos, bemol);
+      if (pref.quebra && !l.rotulo && prox && prox.tipo === 'letra') { out.push(htmlPar(ac, prox.texto)); i++; continue; }
+      out.push(`<div>${l.rotulo ? `<span class="rot">${esc(l.rotulo)}: </span>` : ''}${pintar(ac.str, ac.tipos, 0, ac.str.length)}</div>`);
+      continue;
+    }
+    if (l.tipo === 'fala') { out.push(`<div class="fala"><b>${esc(l.quem)}</b> — ${esc(l.texto)}</div>`); continue; }
+    out.push(`<div class="${l.tipo}">${esc(l.texto)}</div>`);
+  }
+  return `<div class="${pref.quebra ? 'quebra' : ''}">${out.join('')}</div>`;
 }
 const tomAtual = (m) => Cifra.nomeTom(m.meta.tom, pref.tons[m.id] || 0);
 
@@ -354,6 +406,7 @@ $('tomMais').onclick = () => mudarTom(1);
 $('tomOrig').onclick = () => mudarTom(0);
 $('fMenos').onclick = () => mudarFonte(-1);
 $('fMais').onclick = () => mudarFonte(1);
+$('quebra').onclick = () => { pref.quebra = !pref.quebra; salvar(); $('quebra').setAttribute('aria-pressed', pref.quebra); if (atual) renderCifra(); if (vista === 'roteiro') renderRoteiro(); };
 $('ajustar').onclick = () => { pref.ajustar = !pref.ajustar; salvar(); aplicarFonte(); };
 $('ant').onclick = () => irPara(-1);
 $('prox').onclick = () => irPara(1);
@@ -364,7 +417,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') irPara(1); else if (e.key === 'ArrowLeft') irPara(-1);
   else if (e.key === ' ') { e.preventDefault(); $('rolar').click(); }
 });
-aplicarTema(); aplicarFamilia();
+aplicarTema(); aplicarFamilia(); $('quebra').setAttribute('aria-pressed', pref.quebra);
 // Modo offline (no GitHub Pages; o visualizador do Claude não permite service worker)
 try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 
